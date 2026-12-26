@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hamza Abdirahman | DevOps</title>
+  <meta name="description" content="Hamza Abdirahman, DevOps. This site runs on NGINX on an AWS EC2 server.">
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #f3f6f4;
+      color: #12233b;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 72px 24px;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(40px, 8vw, 68px);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    h2 { margin: 56px 0 16px; font-size: 24px; }
+
+    .intro { max-width: 34em; margin: 0; font-size: 21px; }
+
+    a { color: #00693e; text-underline-offset: 4px; }
+
+    .links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 28px; font-weight: 600; }
+
+    .path { margin: 0; padding: 0; list-style: none; border-left: 3px solid #00693e; }
+    .path li { padding: 0 0 20px 22px; }
+    .path li:last-child { padding-bottom: 0; }
+    .path strong { display: block; }
+
+    .tools { margin: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Hamza Abdirahman</h1>
+    <p class="intro">DevOps, based in Southampton. I build and document hands-on infrastructure projects, starting with the server you're connected to now.</p>
+
+    <nav class="links">
+      <a href="https://github.com/hamza-b-devops">GitHub</a>
+      <a href="https://www.linkedin.com/in/hamza-a-devops">LinkedIn</a>
+      <a href="https://github.com/hamza-b-devops/devops-projects/tree/main/networking">How I set this up</a>
+    </nav>
+
+    <h2>How this page reached you</h2>
+    <ol class="path">
+      <li><strong>Cloudflare DNS</strong> An A record turned hamzadevops.co.uk into the server's IPv4 address.</li>
+      <li><strong>AWS security group</strong> Port 80 is open to everyone. SSH is limited to one address.</li>
+      <li><strong>EC2 in London</strong> An Ubuntu server on a t3.micro instance received the request.</li>
+      <li><strong>NGINX</strong> The web server sent back this HTML file.</li>
+    </ol>
+
+    <h2>Tools I work with</h2>
+    <p class="tools">Linux, Bash, Git, AWS EC2, NGINX and Cloudflare DNS.</p>
+  </main>
+</body>
+</html>

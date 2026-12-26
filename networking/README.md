@@ -2,12 +2,12 @@
 
 A web server running on AWS EC2, reachable over the internet at my own domain, `hamzadevops.co.uk`.
 
-![NGINX page loading on hamzadevops.co.uk](images/nginx-domain.png)
+![My page loading on hamzadevops.co.uk](images/nginx-domain.png)
 
-## What I built
+## Setup
 
 - An Ubuntu server on AWS EC2 (`t3.micro`, London region)
-- NGINX installed and serving a page over HTTP
+- NGINX serving a custom HTML page over HTTP
 - A security group controlling who can reach the server, and on which ports
 - A domain registered with Cloudflare, with a DNS A record pointing to the server
 
@@ -73,7 +73,7 @@ systemctl status nginx --no-pager
 
 ![NGINX active and running](images/nginx-running.png)
 
-Before touching DNS, I checked that the page loaded using the server's IP address:
+Before touching DNS, I checked that the default page loaded using the server's IP address:
 
 ![NGINX page loading on the server's IP](images/nginx-ip.png)
 
@@ -87,7 +87,18 @@ An A record maps a domain name to an IPv4 address. `@` means the root domain. I 
 
 ![DNS A record in Cloudflare](images/dns-record.png)
 
-### 7. Test it
+### 7. Replace the default page
+
+I copied my own page, [`index.html`](index.html), to the server and put it in NGINX's web root:
+
+```bash
+scp -i ~/.ssh/nginx-key.pem index.html ubuntu@<EC2_PUBLIC_IP>:/tmp/
+ssh -i ~/.ssh/nginx-key.pem ubuntu@<EC2_PUBLIC_IP> "sudo install -m 644 /tmp/index.html /var/www/html/index.html"
+```
+
+NGINX looks for `index.html` first, so it serves this instead of its default page. No restart is needed.
+
+### 8. Test it
 
 ```bash
 dig +short hamzadevops.co.uk
@@ -128,5 +139,4 @@ curl -4 https://checkip.amazonaws.com
 
 - Add HTTPS with a Let's Encrypt certificate
 - Use an Elastic IP so the address stays the same
-- Replace the default NGINX page with my own
 - Build the same setup with Terraform instead of the AWS console
