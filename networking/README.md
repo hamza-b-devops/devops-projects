@@ -11,15 +11,9 @@ A web server running on AWS EC2, reachable over the internet at my own domain, `
 - A security group controlling who can reach the server, and on which ports
 - A domain registered with Cloudflare, with a DNS A record pointing to the server
 
-## How a request reaches the server
+## Architecture
 
-```mermaid
-flowchart LR
-    A[Browser] -->|1. Where is hamzadevops.co.uk?| B[Cloudflare DNS]
-    B -->|2. The server's public IPv4 address| A
-    A -->|3. HTTP request on port 80| C[Security group]
-    C -->|4. Port 80 is allowed| D[NGINX on EC2]
-```
+![Architecture diagram: browser, Cloudflare DNS, security group and NGINX on EC2](images/architecture.png)
 
 ## Steps
 
@@ -110,7 +104,7 @@ curl -I http://hamzadevops.co.uk
 
 ![DNS and HTTP tests](images/dns-test.png)
 
-## Challenges and how I solved them
+## Challenges and solutions
 
 ### The SSH rule used the wrong type of IP address
 
@@ -128,14 +122,14 @@ curl -4 https://checkip.amazonaws.com
 
 **Fix:** I allowed port 80 and removed port 443 before launching the instance.
 
-## What I learnt
+## Key takeaways
 
 - A security group rule has to match the port, the source address and the IP version
 - Testing one layer at a time (NGINX, then the IP, then DNS) makes it clear where a problem is
 - SSH access should be limited to known addresses, while a public website has to be open to everyone
 - An EC2 public IP changes if the instance is stopped and started, which would break the A record. An Elastic IP would keep it fixed
 
-## What I would improve
+## Next steps
 
 - Add HTTPS with a Let's Encrypt certificate
 - Use an Elastic IP so the address stays the same
