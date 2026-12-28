@@ -13,7 +13,19 @@ A web server running on AWS EC2, reachable over the internet at my own domain, `
 
 ## Architecture
 
-![Architecture diagram: browser, Cloudflare DNS, security group and NGINX on EC2](images/architecture.png)
+![Architecture diagram: a user, Cloudflare DNS, and an EC2 instance inside a security group, public subnet and VPC](images/architecture.png)
+
+1. The browser asks Cloudflare DNS for `hamzadevops.co.uk`
+2. Cloudflare returns the server's public IPv4 address
+3. The browser sends an HTTP request on port 80. It enters the VPC through the internet gateway, and the security group allows it through to NGINX
+
+## Design decisions
+
+| Decision | Why | Trade-off |
+|---|---|---|
+| Ubuntu | Popular for servers, reliable and well supported on AWS | I manage updates and patching myself |
+| Cloudflare set to DNS only | The domain points directly to the EC2 public IP, with no proxy in between | The server's IP address is public |
+| HTTP only | Gets the server and domain working first | Traffic is not encrypted until HTTPS is added |
 
 ## Steps
 
